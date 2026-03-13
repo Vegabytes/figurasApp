@@ -1,6 +1,6 @@
 import type { Figure, CatalogFilters, PaginatedResponse, Stats } from "./types";
 
-const API_URL = "http://localhost:8000/api/figures";
+const API_URL = import.meta.env.VITE_API_URL || "http://localhost:8000/api/figures";
 
 export async function getFigures(): Promise<Figure[]> {
   const res = await fetch(API_URL);
